@@ -43,12 +43,61 @@ This approach will let you start with a framework with the parts you need alread
     - Q5: Are you doing something different from all the others?
       - Look at UK, but this probably isn't what you want to do. 
 
+## Overview of `DataClass` function flow
+
+Most users will never create `DataClass` objects or interact with it directly, but
+will rely on its work when they call `get_regional_data`.
+
+When `get_regional_data` is called for a particular source, the source is identified
+and the object of the correct class is created. The `params` specified in the call to 
+`get_regional_data` are transferred into the class' internal fields
+(e.g. `self$verbose`) and then `get` is called, which then calls the following methods
+in the following hierarchical order.
+
+* `get`
+
+    - `download`
+
+    - `clean`
+
+        - **`clean_common`**
+        - `clean_level_1` *OR* `clean_level_2`
+
+    - **`process`**
+
+    - `filter`
+
+
+In most cases you will need to implement *at least* `clean_common` and `process`.
+
+Rarely you may need to write a custom `download` method. You may only need to
+provide one of `clean_level_1` and `clean_level_2`; these will be called after
+`clean_common`, so if there is common cleaning logic that can be applied, it should
+be in `clean_common`.
 
 ## Source data
 
 You need an open and accessible data source, preferably in the form of 
 a CSV file updated on a regular basis and accessible for download with a
 fixed (or predictable) URL.
+
+You will place these urls into the `common_data_urls` named list, or into the 
+level-specific data urls named lists, or into some combination of the two.
+
+`DataClass$download` will download all files listed in `common_data_urls` and place
+the contents of each into `self$data$raw`, each as a tibble with the name of which
+was applied to the url in `common_data_urls` list, so
+
+```{r}
+  common_data_urls = list(
+      "main" = "https://covid19cubadata.github.io/data/covid19-casos.csv"
+  )
+```
+
+results in the downloading of the data from https://covid19cubadata.github.io/data/covid19-casos.csv and it being
+placed into `self$data$raw$main`
+
+
 
 ## Output data
 
@@ -162,14 +211,44 @@ The following code, adjusted from a version for France, was initially
 used to create lookup tables of Lithuanian municipality and county
 codes.
 
-```{r example code to scrape ISO3166 codes, eval=TRUE, echo=TRUE}
-level_2_codes_url <- "https://en.wikipedia.org/wiki/ISO_3166-2:LT"
-level_2_codes_table <- level_2_codes_url %>%
- xml2::read_html() %>%
- rvest::html_nodes(xpath = '//*[@id=\"mw-content-text\"]/div/table') %>%
- rvest::html_table(fill = TRUE)
+```{r}
+iso_3166_2_url <- "https://en.wikipedia.org/wiki/ISO_3166-2:LT"
+iso_3166_2_table <- iso_3166_2_url %>%
+  xml2::read_html() %>%
+  rvest::html_nodes(xpath = '//*[@id=\"mw-content-text\"]/div/table') %>%
+  rvest::html_table(fill = TRUE)
 
-level_2_codes_table
+iso_3166_2_table
+#> [[1]]
+#> # A tibble: 10 x 3
+#>    Code  `Subdivision Name (lt)` `Subdivision Name (en)[note 1]`
+#>    <chr> <chr>                   <chr>                          
+#>  1 LT-AL Alytaus apskritis       Alytus County                  
+#>  2 LT-KU Kauno apskritis         Kaunas County                  
+#>  3 LT-KL Klaipėdos apskritis     Klaipėda County                
+#>  4 LT-MR Marijampolės apskritis  Marijampolė County             
+#>  5 LT-PN Panevėžio apskritis     Panevėžys County               
+#>  6 LT-SA Šiaulių apskritis       Šiauliai County                
+#>  7 LT-TA Tauragės apskritis      Tauragė County                 
+#>  8 LT-TE Telšių apskritis        Telšiai County                 
+#>  9 LT-UT Utenos apskritis        Utena County                   
+#> 10 LT-VL Vilniaus apskritis      Vilnius County                 
+#> 
+#> [[2]]
+#> # A tibble: 60 x 3
+#>    Code  `Subdivision name` `Subdivision category`
+#>    <chr> <chr>              <chr>                 
+#>  1 LT-01 Akmenė             district municipality 
+#>  2 LT-02 Alytaus miestas    city municipality     
+#>  3 LT-03 Alytus             district municipality 
+#>  4 LT-04 Anykščiai          district municipality 
+#>  5 LT-05 Birštono           municipality          
+#>  6 LT-06 Biržai             district municipality 
+#>  7 LT-07 Druskininkai       municipality          
+#>  8 LT-08 Elektrėnai         municipality          
+#>  9 LT-09 Ignalina           district municipality 
+#> 10 LT-10 Jonava             district municipality 
+#> # … with 50 more rows
 ```
 
 ## How to incrementally implement the prototype class
@@ -197,7 +276,7 @@ hand to make `lintr` happier with your code.
 styler::style_file("R/CountryName.R")
 ```
 
-### User `prefixer` to clean non-ASCII source
+### Use `prefixer` to clean non-ASCII source
 
 Your data source or your region names may use non-ASCII characters. The
 [prefixer::](https://github.com/dreamRs/prefixer) add-in has [a handy tool
