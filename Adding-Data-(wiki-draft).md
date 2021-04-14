@@ -76,15 +76,18 @@ data columns renamed and formatted (conversions of dates, standardization of nam
 and the columns `level_1_region_code`, `region_level_1`. For level 2 data, `region_level_2`
 is also required; `level_2_region_code` is optional.
 
-Rarely you may need to write a custom `download` method. You may only need to
+You may only need to
 provide one of `clean_level_1` and `clean_level_2`; these will be called after
 `clean_common`, so if there is common cleaning logic that can be applied, it should
 be in `clean_common`.
 
-`process` does much of the work of filling in `NA` values, adding empty columns
-and providing totals where requested.
+You will only need a custom `download` method if your data is not available on static
+urls in csv format (as in the code for Mexico).
 
 If you provide a new method for `download`, call `super$download()` first within it.
+
+`process` does much of the work of filling in `NA` values, adding empty columns
+and providing totals where requested.
 
 You should not need to write new methods for `clean`, `filter` or `process`. 
 
