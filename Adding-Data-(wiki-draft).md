@@ -68,12 +68,19 @@ in the following hierarchical order.
     - `filter`
 
 
-In most cases you will need to implement *at least* `clean_common` and `process`.
+In most cases you will need to implement *at least* `clean_common`.
 
 Rarely you may need to write a custom `download` method. You may only need to
 provide one of `clean_level_1` and `clean_level_2`; these will be called after
 `clean_common`, so if there is common cleaning logic that can be applied, it should
 be in `clean_common`.
+
+`process` does much of the work of filling in `NA` values, adding empty columns
+and providing totals where requested.
+
+If you provide a new method for `download`, call `super$download()` first within it.
+
+You should not need to write new methods for `clean`, `filter` or `process`. 
 
 ## Source data
 
