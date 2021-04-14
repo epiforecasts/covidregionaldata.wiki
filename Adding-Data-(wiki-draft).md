@@ -4,24 +4,45 @@ Thank you for contributing to covidregionaldata! Please make sure you have read 
 
 ## Adding a prototype function
 
-Our datasets are implemented using R6 methods. You can read more about these methods [here](https://adv-r.hadley.nz/r6.html/). To help get you started we have provided a template [here](https://github.com/epiforecasts/covidregionaldata/blob/master/inst/CountryTemplate.R). As a first step copy this template into the `R` folder of your local copy of `covidregionaldata` and rename it to the country or data source you are adding support for. You should also rename all the `CountryTemplate` uses in the template (either using camel case if in code or using title case if written as text). For the next steps see [here](https://github.com/epiforecasts/covidregionaldata/blob/master/R/France.R) for an example simple dataset class and [here](https://github.com/epiforecasts/covidregionaldata/blob/master/R/UK.R) for a complex class. 
+Our datasets are implemented using R6 methods. You can read more about these methods [here](https://adv-r.hadley.nz/r6.html/).
 
-## Choosing a model
+This document will not describe in detail the mechanics of the top-level `DataClass` class, but 
+the main (and sometimes only) thing you need to do to add a new data source to `covidregionaldata`
+is to create a new class which inherits from `DataClass` and "fills out" the framework it provides.
+Lots of the hard work of downloading, processing and returning is done by functions in the `DataClass`
+ancestor or in some additional functions in `utils.R`.
+
+With this basis, there are two approaches to making a new class. The first is to work from 
+the `CountryTemplate.R` class. The second is to model your class on an existing one.
+
+## A (mostly) blank slate: working from the template
+
+To help get you started we have provided a template [here](https://github.com/epiforecasts/covidregionaldata/blob/master/inst/CountryTemplate.R). As a first step copy this template into the `R` folder of your local copy of `covidregionaldata` and rename it to the country or data source you are adding support for. You should also rename all the `CountryTemplate` uses in the template (either using camel case if in code or using title case if written as text). For the next steps see [here](https://github.com/epiforecasts/covidregionaldata/blob/master/R/France.R) for an example simple dataset class and [here](https://github.com/epiforecasts/covidregionaldata/blob/master/R/UK.R) for a complex class. 
+
+## Imitation is sincere flattery: copying from an existing model
+
+`covidregionaldata` already provides data from several different sources
+and classes have been written to function
+with a variety of input. Someone has probably already done something similar to what you need to
+do, and in this case you can see what steps have been put into each method, and which methods have been left out.
+
+This approach will let you start with a framework with the parts you need already and you'll be able to see what other classes have done in each function to get an idea of what you need to do for yours.
+
+### Simple flow diagram for choosing a model to work from
 
 * Q1: Do you have data only for level 1?
   - Yes
     -  Model based on Cuba or Canada or SouthAfrica or Italy or India [or ...]
   - No
-    - Q2: Is your data available is only for level 2 but then aggregated to get level 1 data?
-      - Model on Lithuania or Brazil or Germany
-    - Q3: Is your data available as separate sources for levels 1 and 2?
+    - Q2: Is your data available as separate sources for levels 1 and 2?
       - Model on USA, look at France
+    - Q3: Is your data available is only for level 2 but then aggregated to get level 1 data?
+      - Model on Lithuania or Brazil or Germany
     -  Q4: Is some data available only at certain levels?
        - Model on Belgium (see also France)
     - Q5: Are you doing something different from all the others?
       - Look at UK, but this probably isn't what you want to do. 
 
-This approach will let you start with a framework with the parts you need already and you'll be able to see what other classes have done in each function to get an idea of what you need to do for yours.
 
 ## Source data
 
