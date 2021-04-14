@@ -63,12 +63,18 @@ in the following hierarchical order.
         - **`clean_common`**
         - `clean_level_1` *OR* `clean_level_2`
 
-    - **`process`**
+    - `process`
 
     - `filter`
 
 
-In most cases you will need to implement *at least* `clean_common`.
+In most cases you will need to implement *at least* `clean_common`. `clean_common`
+and the level-specific `clean` functions if they exist should work to take data from
+`self$data$raw` (where there may be several named tibbles coming from separate data
+sources) and put it into `self$data$clean` as a single tibble with the 
+data columns renamed and formatted (conversions of dates, standardization of names)
+and the columns `level_1_region_code`, `region_level_1`. For level 2 data, `region_level_2`
+is also required; `level_2_region_code` is optional.
 
 Rarely you may need to write a custom `download` method. You may only need to
 provide one of `clean_level_1` and `clean_level_2`; these will be called after
