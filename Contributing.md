@@ -15,7 +15,7 @@ If you’ve found a bug, please file an issue that illustrates the bug with a mi
 
 ## Adding support for a dataset
 
-If interested in adding support for a dataset please see our [adding a dataset guide](https://github.com/epiforecasts/covidregionaldata/tree/master/.github/ADDING-DATA.md) once you have finished reading this guide.
+If interested in adding support for a dataset please see our [adding a dataset guide](https://github.com/epiforecasts/covidregionaldata/wiki/Adding-Data) once you have finished reading this guide.
 
 ### Pull request process
 
