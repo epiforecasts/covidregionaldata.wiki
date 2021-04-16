@@ -1,6 +1,6 @@
 # Adding a new data set to `covidregionaldata`
 
-Thank you for contributing to covidregionaldata! Please make sure you have read our contributing guide before reading on (see it [here](https://github.com/epiforecasts/covidregionaldata/tree/master/.github/CONTRIBUTING.md)).
+Thank you for contributing to covidregionaldata! Please make sure you have read our contributing guide before reading on (see it [here](https://github.com/epiforecasts/covidregionaldata/wiki/Contributing)).
 
 ## Adding a prototype function
 
