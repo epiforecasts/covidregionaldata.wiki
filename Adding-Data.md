@@ -2,6 +2,8 @@
 
 Thank you for contributing to covidregionaldata! Please make sure you have read our contributing guide before reading on (see it [here](https://github.com/epiforecasts/covidregionaldata/wiki/Contributing)).
 
+If you are adding data for an individual country read on. If you wish to add national level data (data spanning multiple countries) checkout the guide on [adding national level data](https://github.com/epiforecasts/covidregionaldata/wiki/Adding-a-national-data-source) in addition to reading this.
+
 ## Adding a prototype function
 
 Our datasets are implemented using R6 methods. You can read more about these methods [here](https://adv-r.hadley.nz/r6.html/).
