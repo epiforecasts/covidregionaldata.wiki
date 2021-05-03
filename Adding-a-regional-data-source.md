@@ -1,4 +1,4 @@
-# Adding a new data set to `covidregionaldata`
+# Adding a new data set of regional (sub-national) data to `covidregionaldata`
 
 Thank you for contributing to covidregionaldata! Please make sure you have read our contributing guide before reading on (see it [here](https://github.com/epiforecasts/covidregionaldata/wiki/Contributing)).
 
@@ -193,9 +193,32 @@ currently in hospital)
 
 ## How to download data
 
+The R6 structure of `DataClass` means that you probably don't have to write code to download the data. By listing the source urls for CSV files of your data in the `common_data_urls` and/or the `level_data_urls`  named lists, you invoke a generic `download` function which downloads the contents of each url and places it into `self$data$raw$[name]`.
+
+Looking at an example from Belgium, the following instructs the `download` function to download data on cases (`main`) and hospitalization (`hosp`) into `self$data$raw$main` and `self$data$raw$hosp` for every invocation. If data for level 1 is being generated, then `self$data$raw$deaths` is also filled with the contents of the specified downloaded CSV file.
+
+```{r}
+    #' @field common_data_urls List of named links to raw data that are common
+    #' across levels.
+    common_data_urls = list(
+      "main" = "https://epistat.sciensano.be/Data/COVID19BE_CASES_AGESEX.csv",
+      "hosp" = "https://epistat.sciensano.be/Data/COVID19BE_HOSP.csv"
+    ),
+    #' @field level_data_urls List of named links to raw data specific to
+    #' each level of regions. For Belgium, there are only additional data for
+    #' level 1 regions.
+    level_data_urls = list(
+      "1" = list(
+        "deaths" = "https://epistat.sciensano.be/Data/COVID19BE_MORT.csv"
+      )
+    ),
+```
+
+For more complex examples, have a look at the code for Mexico and the UK.
+
 ## How to clean data
 
-lean your data. You should probably use `lubridate::as_date`
+Clean your data. You should probably use `lubridate::as_date`
 (or another function) to generate the `date` field.
 
 You may need to convert local region names, or adjust them. 
