@@ -6,7 +6,7 @@ Once you have decided what kind of source you are going to add, set up your clas
 
 This will create a new file in the R directory with the name of your source (e.g. France.R) which contains boilerplate code for your class, indcluding required **fields**, **methods** and some basic documentation (which will need expanding!).
 
-All you need to do now is fill out the fields and replace the clean methods with your custom cleaning function. Please see the following guides based on data source type:
+All you need to do now is fill out the fields and replace the clean methods with your custom cleaning function. Please see the following guides based on data source type which cover things like naming conventions and what each field / method means and does:
 
 - [Adding a national data source](https://github.com/epiforecasts/covidregionaldata/wiki/Adding-a-national-data-source)
 - [Adding a regional data source](https://github.com/epiforecasts/covidregionaldata/wiki/Adding-a-regional-data-source)
